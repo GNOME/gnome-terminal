@@ -48,9 +48,11 @@ struct _TerminalInfoBarClass
 
 GType terminal_info_bar_get_type (void);
 
-GtkWidget *terminal_info_bar_new (GtkMessageType type,
-                                  const char *first_button_text,
-                                  ...) G_GNUC_NULL_TERMINATED;
+GtkWidget *terminal_info_bar_new (GtkMessageType type);
+
+GtkWidget *terminal_info_bar_new_with_buttons (GtkMessageType type,
+                                               const char *first_button_text,
+                                               ...) G_GNUC_NULL_TERMINATED;
 
 void terminal_info_bar_format_text (TerminalInfoBar *bar,
                                     const char *format,

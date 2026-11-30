@@ -63,18 +63,34 @@ terminal_info_bar_class_init (TerminalInfoBarClass *klass)
  * Returns: a new #TerminalInfoBar for @screen
  */
 GtkWidget *
-terminal_info_bar_new (GtkMessageType type,
-                       const char *first_button_text,
-                       ...)
+terminal_info_bar_new (GtkMessageType type)
 {
   GtkWidget *info_bar;
-  va_list args;
 
   info_bar = reinterpret_cast<GtkWidget*>
     (g_object_new (TERMINAL_TYPE_INFO_BAR,
 		   "message-type", type,
                    "show-close-button", true,
 		   nullptr));
+
+  return info_bar;
+}
+
+/**
+ * terminal_info_bar_new_with_buttons:
+ * @type: a #GtkMessageType
+ *
+ * Returns: a new #TerminalInfoBar for @screen
+ */
+GtkWidget *
+terminal_info_bar_new_with_buttons (GtkMessageType type,
+                                    const char *first_button_text,
+                                    ...)
+{
+  GtkWidget *info_bar;
+  va_list args;
+
+  info_bar = terminal_info_bar_new(type);
 
   va_start (args, first_button_text);
   while (first_button_text != nullptr) {
