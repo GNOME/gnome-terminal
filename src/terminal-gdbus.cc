@@ -663,8 +663,9 @@ terminal_intent_impl_launch_command(TerminalIntent* intent,
 
   /* Try to get some info from the passed desktop entry */
   gs_free char* desktop_cwd = nullptr;
-  gs_free char* desktop_profile_uuid = nullptr;
+  gs_free char* desktop_geometry = nullptr;
   gs_free char* desktop_name = nullptr;
+  gs_free char* desktop_profile_uuid = nullptr;
   gs_free char* desktop_wm_class = nullptr;
   gs_unref_object GIcon* desktop_gicon = nullptr;
   auto desktop_keep = false;
@@ -759,6 +760,10 @@ terminal_intent_impl_launch_command(TerminalIntent* intent,
       return true;
     }
 
+    desktop_geometry = g_key_file_get_string(key_file,
+                                             G_KEY_FILE_DESKTOP_GROUP,
+                                             "X-GNOME-Terminal-Geometry",
+                                             nullptr);
     desktop_keep = g_key_file_get_boolean(key_file,
                                           G_KEY_FILE_DESKTOP_GROUP,
                                           "X-GNOME-Terminal-KeepOpen",
@@ -793,6 +798,10 @@ terminal_intent_impl_launch_command(TerminalIntent* intent,
     g_dbus_method_invocation_take_error(invocation, err);
     return true;
   }
+
+  char const* geometry = nullptr;
+  if (!g_variant_lookup(options, "x-gnome-terminal-geometry", "&s", &geometry))
+    geometry = desktop_geometry;
 
   gs_free char* cwd = nullptr;
   if (working_dir)
@@ -832,6 +841,12 @@ terminal_intent_impl_launch_command(TerminalIntent* intent,
   terminal_window_add_screen(window, screen, -1);
 
   gtk_widget_grab_focus(GTK_WIDGET(screen));
+
+  if (geometry &&
+      !terminal_window_parse_geometry(window, geometry)) {
+    _terminal_debug_print (TERMINAL_DEBUG_GEOMETRY,
+                           "Invalid geometry string \"%s\"", geometry);
+  }
 
   guint32 timestamp;
   if (terminal_get_timestamp_from_activation_token(activation_token, &timestamp))
