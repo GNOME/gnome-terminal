@@ -48,7 +48,11 @@ GType terminal_app_get_type (void);
 
 GApplication *terminal_app_new (const char *app_id,
                                 GApplicationFlags flags,
-                                GSettingsBackend* backend);
+                                GSettingsBackend* backend
+#ifdef TERMINAL_SERVER
+                                , gboolean implement_intent
+#endif
+                                );
 
 #define terminal_app_get (TerminalApp *) g_application_get_default
 
@@ -136,6 +140,9 @@ gboolean terminal_app_get_ask_default_terminal(TerminalApp* app);
 void terminal_app_unset_ask_default_terminal(TerminalApp* app);
 
 void terminal_app_make_default_terminal(TerminalApp* app);
+
+bool terminal_get_timestamp_from_activation_token(char const* token,
+                                                  guint32* timestamp);
 
 G_END_DECLS
 
