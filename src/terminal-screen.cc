@@ -1274,8 +1274,13 @@ terminal_screen_set_static_title (TerminalScreen *screen,
 {
   g_return_if_fail(TERMINAL_IS_SCREEN(screen));
 
-  if (g_set_str(&screen->priv->static_title, str))
-    g_object_notify_by_pspec(G_OBJECT(screen), pspecs[PROP_TITLE]);
+  auto const priv = screen->priv;
+  if (priv->static_title == str)
+    return;
+
+  g_free(priv->static_title);
+  priv->static_title = g_strdup(str);
+  g_object_notify_by_pspec(G_OBJECT(screen), pspecs[PROP_TITLE]);
 }
 
 static void
