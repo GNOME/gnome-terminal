@@ -954,8 +954,6 @@ detach_tab(TerminalWindow* window,
 
   int width, height;
   terminal_screen_get_size (screen, &width, &height);
-  char geometry[32];
-  g_snprintf(geometry, sizeof(geometry), "%dx%d", width, height);
 
   auto const new_window = terminal_window_new(G_APPLICATION(terminal_app_get()));
 
@@ -964,7 +962,7 @@ detach_tab(TerminalWindow* window,
                                     new_window->notebook,
                                     0);
 
-  terminal_window_parse_geometry (new_window, geometry);
+  terminal_window_set_geometry (new_window, width, height);
 
   gtk_window_present (GTK_WINDOW (new_window));
 }
@@ -2935,13 +2933,20 @@ terminal_window_parse_geometry (TerminalWindow *window,
 {
   int grid_width, grid_height;
 
-  g_assert (TERMINAL_IS_WINDOW (window));
+  if (!terminal_util_parse_geometry(geometry, &grid_width, &grid_height))
+    return FALSE;
+
+  return terminal_window_set_geometry(window, grid_width, grid_height);
+}
+
+gboolean
+terminal_window_set_geometry(TerminalWindow *window,
+                             int grid_width,
+                             int grid_height)
+{
+  g_return_val_if_fail(TERMINAL_IS_WINDOW(window), false);
 
   terminal_window_update_geometry (window);
-
-  if (geometry == nullptr ||
-      sscanf (geometry, "%d,%d", &grid_width, &grid_height) != 2)
-    return FALSE;
 
   /* Set the size of the active screen and then reset our default-size
    * so that GtkWindow will run through layout and reallocate to the
@@ -2953,7 +2958,7 @@ terminal_window_parse_geometry (TerminalWindow *window,
     gtk_window_set_default_size (GTK_WINDOW (window), -1, -1);
   }
 
-  return TRUE;
+  return true;
 }
 
 void

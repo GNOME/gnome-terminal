@@ -44,6 +44,9 @@ void            terminal_window_switch_screen            (TerminalWindow *window
 TerminalScreen *terminal_window_get_active               (TerminalWindow *window);
 TerminalTab*    terminal_window_get_active_tab           (TerminalWindow *window);
 GList          *terminal_window_list_tabs   (TerminalWindow *window);
+gboolean        terminal_window_set_geometry             (TerminalWindow *window,
+                                                          int width,
+                                                          int height);
 gboolean        terminal_window_parse_geometry           (TerminalWindow *window,
                                                           const char     *geometry);
 void            terminal_window_update_geometry          (TerminalWindow *window);

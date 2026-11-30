@@ -145,6 +145,10 @@ void terminal_util_g_settings_bind_with_mapping(GSettings* settings,
 
 GIcon* terminal_util_make_gicon_from_name(char const* icon_name);
 
+gboolean terminal_util_parse_geometry(char const* geometry,
+                                      int* width,
+                                      int* height);
+
 G_END_DECLS
 
 static inline bool
