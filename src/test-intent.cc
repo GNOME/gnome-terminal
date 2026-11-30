@@ -39,7 +39,7 @@ static gboolean arg_no_env = false;
 static const GOptionEntry goptions[] = {
   {"app-id", 0, 0, G_OPTION_ARG_STRING, &arg_app_id, "Application ID", "ID"},
   {"desktop-file", 0, 0, G_OPTION_ARG_FILENAME, &arg_desktop_file, "Desktop file", "FILE"},
-  {"geoemtry", 0, 0, G_OPTION_ARG_STRING, &arg_geometry, "Terminal geometry", "WxH"},
+  {"geometry", 0, 0, G_OPTION_ARG_STRING, &arg_geometry, "Terminal geometry", "WxH"},
   {"keep", 0, 0, G_OPTION_ARG_NONE, &arg_keep, "Keep terminal open after command exits", nullptr},
   {"no-cmd", 0, 0, G_OPTION_ARG_NONE, &arg_no_cmd, "Don't pass commands", nullptr},
   {"no-cwd", 0, 0, G_OPTION_ARG_NONE, &arg_no_cwd, "Don't pass working directory", nullptr},
