@@ -201,8 +201,8 @@ main(int argc,
       return _EXIT_FAILURE_DESKTOP_FILE_PARSE;
     }
 
-    gs_free auto eargv = expand_desktop_argv(exec_argv, exec_argc,
-                                             args, n_args);
+    gs_strfreev auto eargv = expand_desktop_argv(exec_argv, exec_argc,
+                                                 args, n_args);
     if (!eargv) {
       g_printerr("Failed to expand arguments\n");
       return _EXIT_FAILURE_DESKTOP_FILE_PARSE;
