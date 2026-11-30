@@ -29,6 +29,7 @@
 
 static char* arg_app_id = nullptr;
 static char* arg_desktop_file = nullptr;
+static char* arg_geometry = nullptr;
 static char* arg_profile_uuid = nullptr;
 static gboolean arg_keep = false;
 static gboolean arg_no_cmd = false;
@@ -38,6 +39,7 @@ static gboolean arg_no_env = false;
 static const GOptionEntry goptions[] = {
   {"app-id", 0, 0, G_OPTION_ARG_STRING, &arg_app_id, "Application ID", "ID"},
   {"desktop-file", 0, 0, G_OPTION_ARG_FILENAME, &arg_desktop_file, "Desktop file", "FILE"},
+  {"geoemtry", 0, 0, G_OPTION_ARG_STRING, &arg_geometry, "Terminal geometry", "WxH"},
   {"keep", 0, 0, G_OPTION_ARG_NONE, &arg_keep, "Keep terminal open after command exits", nullptr},
   {"no-cmd", 0, 0, G_OPTION_ARG_NONE, &arg_no_cmd, "Don't pass commands", nullptr},
   {"no-cwd", 0, 0, G_OPTION_ARG_NONE, &arg_no_cwd, "Don't pass working directory", nullptr},
@@ -248,6 +250,8 @@ main(int argc,
   g_variant_builder_init(&options, G_VARIANT_TYPE("a{sv}"));
   if (arg_keep)
     g_variant_builder_add(&options, "{sv}", "keep-terminal-open", g_variant_new_boolean(true));
+  if (arg_geometry)
+    g_variant_builder_add(&options, "{sv}", "x-gnome-terminal-geometry", g_variant_new_string(arg_geometry));
   if (arg_profile_uuid)
     g_variant_builder_add(&options, "{sv}", "x-gnome-terminal-profile-uuid", g_variant_new_string(arg_profile_uuid));
 
