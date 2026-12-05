@@ -1034,6 +1034,14 @@ profile_prefs_init (void)
 void
 profile_prefs_unload (void)
 {
+  // Update spin button first, see
+  // https://gitlab.gnome.org/GNOME/gnome-terminal/-/work_items/8146
+  if (auto const focus_widget = gtk_window_get_focus(GTK_WINDOW(the_pref_data->dialog));
+      focus_widget &&
+      GTK_IS_SPIN_BUTTON(focus_widget)) {
+    gtk_spin_button_update(GTK_SPIN_BUTTON(focus_widget));
+  }
+
   profile_prefs_signal_handlers_disconnect_all ();
   profile_prefs_settings_unbind_all ();
 }
